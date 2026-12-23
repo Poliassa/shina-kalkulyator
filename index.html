@@ -1,0 +1,23 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Shina kalkulyator</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#102d42}
+body{display:flex;flex-direction:column;height:100dvh;height:var(--tg-viewport-stable-height,100dvh)}
+iframe{flex:1;min-height:0;width:100%;border:0;background:#e7edf3}
+iframe[hidden]{display:none}
+nav{display:flex;gap:6px;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+button{flex:1;padding:10px;border:0;border-radius:10px;background:transparent;color:#b8d0df;font:700 16px system-ui}
+button[aria-pressed=true]{background:#1a6077;color:#fff}
+</style></head><body>
+<iframe id="rim" src="rim.html" title="RIM"></iframe>
+<iframe id="rr" src="rr.html" title="RR sinov" hidden></iframe>
+<nav><button data-v="rim" aria-pressed="true">RIM</button><button data-v="rr" aria-pressed="false">RR sinov</button></nav>
+<script>
+const tg=window.Telegram&&Telegram.WebApp;
+if(tg){tg.ready();tg.expand();if(tg.isVersionAtLeast('7.7'))tg.disableVerticalSwipes();}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  document.querySelectorAll('iframe').forEach(f=>f.hidden=f.id!==b.dataset.v);
+  const w=document.getElementById(b.dataset.v).contentWindow;w.dispatchEvent(new w.Event('resize'));
+});
+</script></body></html>
